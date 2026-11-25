@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 安全漏洞 / Security vulnerability
+    url: https://github.com/linmaogithub/passport-tool/security/policy
+    about: 请勿公开披露安全问题，使用私密报告渠道。
+  - name: 使用与边界说明
+    url: https://github.com/linmaogithub/passport-tool/blob/main/DISCLAIMER.md
+    about: 提交前请确认用途合规。

@@ -1,0 +1,12 @@
+{
+  "comment": "Passport Tool Configuration",
+  "workDir": "./release",
+  "cardKeys": {
+    "keyEnc": "",
+    "keyMac": "",
+    "keyDek": ""
+  },
+  "readerIndex": 0,
+  "readerName": "",
+  "appletAID": "A0000002471001"
+}

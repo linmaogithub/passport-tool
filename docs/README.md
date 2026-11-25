@@ -1,0 +1,17 @@
+# 文档
+
+本目录只保留适合公开的设计、评估与验证文档。
+
+| 文件 | 内容 |
+|---|---|
+| [OPEN-SOURCE-ASSESSMENT.zh-CN.md](OPEN-SOURCE-ASSESSMENT.zh-CN.md) | 开源发布评估：现状、阻塞项、路线图 |
+| [CODE-REVIEW.zh-CN.md](CODE-REVIEW.zh-CN.md) | 代码审查：按严重度列出的缺陷与修复建议 |
+| [RELEASE-CHECKLIST.zh-CN.md](RELEASE-CHECKLIST.zh-CN.md) | 发布前逐项检查清单 |
+| [UPLOAD-CHECKLIST.md](UPLOAD-CHECKLIST.md) | 每次 push 前的 8 步检查 |
+| [HARDWARE-TEST.md](HARDWARE-TEST.md) | 真卡闭环测试与日志采集 |
+| [PACKAGING.md](PACKAGING.md) | 自包含 Windows 版（jpackage + 内置 JRE） |
+| [LICENSING.zh-CN.md](LICENSING.zh-CN.md) | 分层许可证与分发义务 |
+| [APPLET-DIFF.zh-CN.md](APPLET-DIFF.zh-CN.md) | Applet 与上游 JMRTD 的差异、补丁与 CAP 复现 |
+| [VALIDATION.md](VALIDATION.md) | 作者验证记录与第三方复现模板 |
+
+内部工作笔记、AI 生成脚本、真实数据样本、打印素材**不进入**公开仓库。

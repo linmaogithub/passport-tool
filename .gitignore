@@ -1,0 +1,106 @@
+# =============================================================================
+# passport-tool .gitignore
+# 原则：源码、构建脚本、文档进仓库；数据、密钥、构建产物、个人资料一律不进。
+# =============================================================================
+
+# ---------- 构建产物 ----------
+/target/
+/build/
+/out/
+/bin/
+/dist/
+/packaging-out/
+*.class
+dependency-reduced-pom.xml
+build.log
+*.log
+
+# 第三方 jar 只保留构建所需的两个（见下方 ! 规则）
+*.jar
+!/src/main/resources/tools/gp.jar
+!/passportapplet/lib/ant-javacard.jar
+
+# CAP 由 passportapplet/ 源码构建产生，不提交二进制
+*.cap
+
+# ---------- IDE / 编辑器 ----------
+/.idea/
+/*.iml
+/*.ipr
+/*.iws
+/.vscode/
+/.settings/
+/.classpath
+/.project
+*.launch
+
+# ---------- 本地配置（可能含读卡器名称、GP 密钥） ----------
+/passport-tool.json
+/passport-tool - 副本.json
+/config.json
+/key.txt
+*.p12
+*.jks
+*.keystore
+*.pfx
+
+# ---------- 密钥与证书：工作区不提交 ----------
+# 公开仓库的测试密钥是例外（见下方 ! 规则）
+*.der
+*.pem
+*.key
+/keys/
+
+# ---------- 公开测试数据包（需要随仓库分发） ----------
+!/src/main/resources/keys/
+!/src/main/resources/keys/*.der
+!/src/main/resources/applet/*.cap
+
+# ---------- 本地测试工作区 / 个人资料 ----------
+# 根目录下的 release* 工作区（注意开头的 /，避免误伤 resources）
+/release/
+/release.*/
+/release*/
+/chuanwenhao*/
+/liweishen/
+/ZLS/
+/LAS/
+/*.zip
+
+# 读卡器输出与派生文件
+read_*.bin
+read_*.jpg
+read_*.jp2
+/hw-logs/
+dg_hashes.txt
+sync_report.txt
+read_report.txt
+BAC.txt
+bac.txt
+MRZ.txt
+mrz.txt
+dg*.txt
+
+# quick-starter 自带样例（虚构数据），需要随仓库分发
+!/src/main/resources/quickstart/release/mrz.txt
+!/src/main/resources/quickstart/passport-tool.json
+
+# 证件类素材
+*.docx
+*.pdf
+/docs/print/
+/docs/photo.jpg
+/docs/*.jpg
+/docs/extracted.jpg
+
+# 一次性调试文件
+*.bak
+*.1
+*.bbk
+*.orig
+*.rej
+
+# ---------- 系统 ----------
+Thumbs.db
+desktop.ini
+.DS_Store

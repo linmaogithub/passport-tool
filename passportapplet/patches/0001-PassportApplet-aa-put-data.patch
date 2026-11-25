@@ -1,0 +1,216 @@
+diff --git a/src/sos/passportapplet/PassportApplet.java b/src/sos/passportapplet/PassportApplet.java
+index fb4cd56..421cab1 100644
+--- a/src/sos/passportapplet/PassportApplet.java
++++ b/src/sos/passportapplet/PassportApplet.java
+@@ -384,7 +384,9 @@ public class PassportApplet extends Applet implements ISO7816 {
+             processCreateFile(apdu);
+             break;
+         case INS_PUT_DATA:
+-            processPutData(apdu);
++           // processPutData(apdu);
++           // processPutDatasimple1(apdu);
++		   processPutDatasimple2(apdu);
+             break;
+         default:
+             ISOException.throwIt(SW_INS_NOT_SUPPORTED);
+@@ -661,7 +663,200 @@ public class PassportApplet extends Applet implements ISO7816 {
+         ISOException.throwIt(SW_INCORRECT_P1P2);
+     }
+     }
++	
++	private void processPutDatasimple2(APDU apdu) {
++    if (isLocked()) {
++        ISOException.throwIt(SW_CONDITIONS_NOT_SATISFIED);
++    }
++
++    byte[] buffer = apdu.getBuffer();
++    short buffer_p = (short) (OFFSET_CDATA & 0xff);
++    short lc = (short) (buffer[OFFSET_LC] & 0xff);
++    short p1 = (short) (buffer[OFFSET_P1] & 0xff);
++    short p2 = (short) (buffer[OFFSET_P2] & 0xff);
++
++    if (buffer.length < (short) (buffer_p + lc)) {
++        ISOException.throwIt(SW_INTERNAL_ERROR);
++    }
++
++    // Process MRZ (simplified format: 9 bytes docNr + 6 bytes dob + 6 bytes doe)
++    if (p1 == 0 && p2 == MRZ_TAG) {
++        if (lc < 21) {
++            ISOException.throwIt(SW_WRONG_LENGTH);
++        }
++
++        short docNrOffset = buffer_p;
++        short docNrLength = 9;
++        short dobOffset = (short)(buffer_p + 9);
++        short dobLength = 6;
++        short doeOffset = (short)(buffer_p + 15);
++        short doeLength = 6;
++
++        // Store document number (used later for TA)
++        documentNumber = new byte[(short)(docNrLength + 1)];
++        Util.arrayCopyNonAtomic(buffer, docNrOffset, documentNumber, (short)0, docNrLength);
++        documentNumber[docNrLength] = PassportInit.checkDigit(documentNumber, (short)0, docNrLength);
++
++        // Compute key seed and derive BAC keys
++        short keySeed_offset = init.computeKeySeed(buffer, docNrOffset, docNrLength,
++                                                   dobOffset, dobLength,
++                                                   doeOffset, doeLength);
++        short macKey_p = (short) (keySeed_offset + KEYMATERIAL_LENGTH);
++        short encKey_p = (short) (keySeed_offset + KEYMATERIAL_LENGTH + KEY_LENGTH);
++        crypto.deriveKey(buffer, keySeed_offset, KEYMATERIAL_LENGTH, PassportCrypto.MAC_MODE, macKey_p);
++        crypto.deriveKey(buffer, keySeed_offset, KEYMATERIAL_LENGTH, PassportCrypto.ENC_MODE, encKey_p);
++        keyStore.setMutualAuthenticationKeys(buffer, macKey_p, buffer, encKey_p);
++        persistentState |= HAS_MUTUALAUTHENTICATION_KEYS;
++
++        // ========= Automatically create DG1 (0x0101) and EF.COM (0x011E) =========
++        // DG1: FID=0x0101, size 128 bytes, all zeros
++        short dg1Fid = FileSystem.EF_DG1_FID;   // 0x0101
++        if (fileSystem.getFile(dg1Fid) == null) {
++            fileSystem.createFile(dg1Fid, (short)128);
++            // Note: createFile already allocates a zero-initialized byte array
++        }
++
++        // EF.COM: FID=0x011E, size 64 bytes, all zeros
++        short efComFid = FileSystem.EF_COM_FID; // 0x011E
++        if (fileSystem.getFile(efComFid) == null) {
++            fileSystem.createFile(efComFid, (short)64);
++        }
++        // =========================================================================
++    } else {
++        // Other PUT DATA (RSA private key, EC key, CV certificate, etc.) use original processPutData logic
++        processPutData(apdu);
++    }
++}
++
++	
++	
++	private void processPutDatasimple1(APDU apdu) {
++    if (isLocked()) {
++        ISOException.throwIt(SW_CONDITIONS_NOT_SATISFIED);
++    }
++
++    byte[] buffer = apdu.getBuffer();
++    short buffer_p = (short) (OFFSET_CDATA & 0xff);
++    short lc = (short) (buffer[OFFSET_LC] & 0xff);
++    short p1 = (short) (buffer[OFFSET_P1] & 0xff);
++    short p2 = (short) (buffer[OFFSET_P2] & 0xff);
+ 
++    if (buffer.length < (short) (buffer_p + lc)) {
++        ISOException.throwIt(SW_INTERNAL_ERROR);
++    }
++
++    
++    if (p1 == 0 && p2 == MRZ_TAG) {
++        
++        if (lc < 21) {
++            ISOException.throwIt(SW_WRONG_LENGTH);
++        }
++
++        short docNrOffset = buffer_p;
++        short docNrLength = 9;
++        short dobOffset = (short)(buffer_p + 9);
++        short dobLength = 6;
++        short doeOffset = (short)(buffer_p + 15);
++        short doeLength = 6;
++
++        documentNumber = new byte[(short)(docNrLength + 1)];
++        Util.arrayCopyNonAtomic(buffer, docNrOffset, documentNumber, (short)0, docNrLength);
++        documentNumber[docNrLength] = PassportInit.checkDigit(documentNumber, (short)0, docNrLength);
++
++        short keySeed_offset = init.computeKeySeed(buffer, docNrOffset, docNrLength,
++                                                   dobOffset, dobLength,
++                                                   doeOffset, doeLength);
++
++        short macKey_p = (short) (keySeed_offset + KEYMATERIAL_LENGTH);
++        short encKey_p = (short) (keySeed_offset + KEYMATERIAL_LENGTH + KEY_LENGTH);
++        crypto.deriveKey(buffer, keySeed_offset, KEYMATERIAL_LENGTH, PassportCrypto.MAC_MODE, macKey_p);
++        crypto.deriveKey(buffer, keySeed_offset, KEYMATERIAL_LENGTH, PassportCrypto.ENC_MODE, encKey_p);
++        keyStore.setMutualAuthenticationKeys(buffer, macKey_p, buffer, encKey_p);
++
++        persistentState |= HAS_MUTUALAUTHENTICATION_KEYS;
++
++        
++        short dg1Fid = (short)0x0101;
++        if (fileSystem.getFile(dg1Fid) == null) {
++            fileSystem.createFile(dg1Fid, (short)128);
++        }
++        
++        byte[] dg1Data = {
++            (byte)0x61, (byte)0x5B, (byte)0x5F, (byte)0x1F, (byte)0x58, (byte)0x50, (byte)0x4F, (byte)0x43,
++			(byte)0x48, (byte)0x4E, (byte)0x5A, (byte)0x48, (byte)0x45, (byte)0x4E, (byte)0x47, (byte)0x4A,
++			(byte)0x49, (byte)0x41, (byte)0x4E, (byte)0x3C, (byte)0x3C, (byte)0x59, (byte)0x41, (byte)0x4E,
++			(byte)0x47, (byte)0x42, (byte)0x45, (byte)0x4E, (byte)0x3C, (byte)0x3C, (byte)0x3C, (byte)0x3C,
++			(byte)0x3C, (byte)0x3C, (byte)0x3C, (byte)0x3C, (byte)0x3C, (byte)0x3C, (byte)0x3C, (byte)0x3C,
++			(byte)0x3C, (byte)0x3C, (byte)0x3C, (byte)0x3C, (byte)0x3C, (byte)0x3C, (byte)0x3C, (byte)0x3C,
++			(byte)0x3C, (byte)0x45, (byte)0x39, (byte)0x30, (byte)0x30, (byte)0x30, (byte)0x30, (byte)0x30,
++			(byte)0x38, (byte)0x32, (byte)0x31, (byte)0x43, (byte)0x48, (byte)0x4E, (byte)0x38, (byte)0x31,
++			(byte)0x30, (byte)0x38, (byte)0x30, (byte)0x33, (byte)0x38, (byte)0x46, (byte)0x32, (byte)0x31,
++			(byte)0x31, (byte)0x30, (byte)0x31, (byte)0x38, (byte)0x39, (byte)0x4E, (byte)0x47, (byte)0x4B,
++			(byte)0x45, (byte)0x4C, (byte)0x4D, (byte)0x4F, (byte)0x4E, (byte)0x50, (byte)0x42, (byte)0x4A,
++			(byte)0x50, (byte)0x42, (byte)0x39, (byte)0x37, (byte)0x38
++        };
++        fileSystem.writeData(dg1Fid, (short)0, dg1Data, (short)0, (short)dg1Data.length);
++    } else {
++        
++        processPutData(apdu);
++    }
++}
++
++    private void processPutDatasimple(APDU apdu) {
++        if (isLocked()) {
++            ISOException.throwIt(SW_CONDITIONS_NOT_SATISFIED);
++        }
++
++        byte[] buffer = apdu.getBuffer();
++        short buffer_p = (short) (OFFSET_CDATA & 0xff);
++        short lc = (short) (buffer[OFFSET_LC] & 0xff);
++        short p1 = (short) (buffer[OFFSET_P1] & 0xff);
++        short p2 = (short) (buffer[OFFSET_P2] & 0xff);
++
++        if (buffer.length < (short) (buffer_p + lc)) {
++            ISOException.throwIt(SW_INTERNAL_ERROR);
++        }
++
++        
++        if (p1 == 0 && p2 == MRZ_TAG) {
++            
++            if (lc < 21) {
++                ISOException.throwIt(SW_WRONG_LENGTH);
++            }
++
++            short docNrOffset = buffer_p;
++            short docNrLength = 9;
++            short dobOffset = (short)(buffer_p + 9);
++            short dobLength = 6;
++            short doeOffset = (short)(buffer_p + 15);
++            short doeLength = 6;
++
++            documentNumber = new byte[(short)(docNrLength + 1)];
++            Util.arrayCopyNonAtomic(buffer, docNrOffset, documentNumber, (short)0, docNrLength);
++            documentNumber[docNrLength] = PassportInit.checkDigit(documentNumber, (short)0, docNrLength);
++
++            short keySeed_offset = init.computeKeySeed(buffer, docNrOffset, docNrLength,
++                    dobOffset, dobLength,
++                    doeOffset, doeLength);
++
++            short macKey_p = (short) (keySeed_offset + KEYMATERIAL_LENGTH);
++            short encKey_p = (short) (keySeed_offset + KEYMATERIAL_LENGTH + KEY_LENGTH);
++            crypto.deriveKey(buffer, keySeed_offset, KEYMATERIAL_LENGTH, PassportCrypto.MAC_MODE, macKey_p);
++            crypto.deriveKey(buffer, keySeed_offset, KEYMATERIAL_LENGTH, PassportCrypto.ENC_MODE, encKey_p);
++            keyStore.setMutualAuthenticationKeys(buffer, macKey_p, buffer, encKey_p);
++
++            persistentState |= HAS_MUTUALAUTHENTICATION_KEYS;
++
++            
++            short dg1Fid = (short)0x0101;
++            if (fileSystem.getFile(dg1Fid) == null) {
++                fileSystem.createFile(dg1Fid, (short)128);
++            }
++        } else {
++            
++            processPutData(apdu);
++        }
++    }
+     /**
+      * Processes INTERNAL_AUTHENTICATE apdus, ie Active Authentication (AA). 
+      * Receives a random and signs it.

@@ -1,0 +1,94 @@
+name: build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Guard against committed secrets and personal data
+        shell: bash
+        run: |
+          set -euo pipefail
+          # NOTE: the workspace patterns must be anchored at the repository root.
+          # Without the leading ^ they also match legitimate paths such as
+          # src/main/resources/quickstart/release/*, which failed the first CI run.
+          bad=$(git ls-files | grep -E \
+            '^(release[^/]*|chuanwenhao[^/]*|liweishen|ZLS|LAS)/|(^|/)_?private[^/]*\.der$|(^|/)key\.txt$|\.zip$|\.docx$|\.pdf$|^target/' \
+            | grep -vE '^src/main/resources/keys/[^/]+\.der$' \
+            || true)
+          if [ -n "$bad" ]; then
+            echo "::error::Forbidden files are tracked:"
+            echo "$bad"
+            exit 1
+          fi
+          echo "No forbidden files tracked."
+
+      - name: Build and test
+        run: mvn -B -ntp verify
+
+      - name: Upload jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: passport-tool-jar
+          path: |
+            target/passport-tool.jar
+            target/passport-tool-jar-with-dependencies.jar
+          if-no-files-found: error
+
+  windows-smoke:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Build
+        run: mvn -B -ntp -DskipTests package
+      - name: CLI smoke test
+        shell: pwsh
+        run: |
+          java -jar target/passport-tool-jar-with-dependencies.jar --version
+          java -jar target/passport-tool-jar-with-dependencies.jar lds --help
+
+  windows-package:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Build
+        run: mvn -B -ntp -DskipTests package
+      - name: Build self-contained app-image (bundled JRE)
+        shell: pwsh
+        run: .\scripts\package-windows.ps1 -Version 0.1.0
+      - name: Upload self-contained Windows zip
+        uses: actions/upload-artifact@v4
+        with:
+          name: passport-tool-windows-x64
+          path: |
+            dist/passport-tool-*-windows-x64.zip
+            dist/SHA256SUMS-windows.txt
+          if-no-files-found: error

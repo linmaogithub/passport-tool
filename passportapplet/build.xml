@@ -1,0 +1,40 @@
+<project name="JMRTD-PassportApplet" default="build" basedir=".">
+
+    <property name="jc.home" value="D:\javaproject\javacard" />
+    <property name="src.dir" value="src" />
+    <property name="build.dir" value="build" />
+    <property name="classes.dir" value="${build.dir}/classes" />
+    <property name="cap.dir" value="${build.dir}/cap" />
+    <property name="ant-javacard.jar" value="lib/ant-javacard.jar" />
+
+    <taskdef name="javacard" classname="pro.javacard.ant.JavaCard"
+             classpath="${ant-javacard.jar}" />
+
+    <target name="clean">
+        <delete dir="${build.dir}" />
+    </target>
+
+    <target name="build" depends="clean">
+        <mkdir dir="${classes.dir}" />
+        <mkdir dir="${cap.dir}" />
+
+        <!-- Compile with Java Card API on classpath -->
+        <javac source="1.8" target="1.8" includeAntRuntime="false"
+               destdir="${classes.dir}"
+               classpath="${jc.home}/lib/api_classic-3.0.5.jar">
+            <src path="${src.dir}" />
+        </javac>
+
+        <javacard>
+            <cap jckit="${jc.home}"
+                 aid="A0000002471001"
+                 package="sos.passportapplet"
+                 version="1.0"
+                 output="${cap.dir}/passportapplet.cap" 
+                 targetsdk="3.0.5"
+                 classes="${classes.dir}">
+                <applet class="sos.passportapplet.PassportApplet" aid="A000000247100101"/>
+            </cap>
+        </javacard>
+    </target>
+</project>

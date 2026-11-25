@@ -1,0 +1,10 @@
+config.json
+dg1.bin
+dg11.bin
+dg12.bin
+dg15.bin
+dg2.bin
+ef.com.bin
+index.txt
+mrz.txt
+sod.bin

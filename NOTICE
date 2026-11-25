@@ -1,0 +1,51 @@
+# NOTICE
+
+passport-tool
+Copyright (c) 2026 Lin Mao
+
+This product includes software developed by third parties. The list below is
+provided for attribution and license compliance. It is not legal advice; verify
+each license against the upstream distribution before publishing binaries.
+
+## 本项目自身
+
+| 组件 | 路径 | 许可证 |
+|---|---|---|
+| passport-tool（主程序） | `src/` | Mulan PSL v2（见 `LICENSE`） |
+| passportapplet（测试 Applet，JMRTD 参考实现修改版） | `passportapplet/` | LGPL-2.1-or-later（源文件头声明；`passportapplet/LICENSE` 为 LGPL-3.0 文本，属于 “or later” 允许的版本之一） |
+
+`passportapplet/` 是独立子项目，其许可证与主程序的 Mulan PSL v2 不同。
+它源自 JMRTD 的 `passportapplet`（SoS group, Radboud University），本项目对其
+AA 密钥安装、CREF 模式 RSA 初始化等做了修改；修改后的 Applet 仍以 LGPL 分发。
+分发二进制 CAP 时必须同时提供对应源码（本仓库已包含）。
+
+关于分层许可证、fat jar/CAP 的分发义务与常见问题，见 `docs/LICENSING.zh-CN.md`。
+
+## 运行时依赖
+
+| 组件 | 版本 | 许可证 | 上游 |
+|---|---|---|---|
+| JMRTD | 0.8.6 | LGPL-2.1 | https://jmrtd.org/ |
+| Bouncy Castle (`bcprov-jdk18on`) | 1.84 | MIT-style (Bouncy Castle License) | https://www.bouncycastle.org/ |
+| Bouncy Castle (`bcpkix-jdk18on`) | 1.84 | MIT-style (Bouncy Castle License) | https://www.bouncycastle.org/ |
+| SCUBA smartcards (`scuba-smartcards`) | 0.0.20 | LGPL-2.1 | https://github.com/joelhacking/scuba |
+| SCUBA SC J2SE (`scuba-sc-j2se`) | 0.0.20 | LGPL-2.1 | https://github.com/joelhacking/scuba |
+| picocli | 4.7.6 | Apache-2.0 | https://picocli.info/ |
+| Thumbnailator | 0.4.20 | MIT | https://github.com/coobird/thumbnailator |
+| Jackson Databind | 2.15.2 | Apache-2.0 | https://github.com/FasterXML/jackson |
+| GlobalPlatformPro（`src/main/resources/tools/gp.jar`） | 1.0 | LGPL-3.0 | https://github.com/martinpaljak/GlobalPlatformPro |
+
+## 构建期工具
+
+| 组件 | 路径 | 许可证 |
+|---|---|---|
+| ant-javacard | `passportapplet/lib/ant-javacard.jar` | Apache-2.0（以上游为准） |
+
+## 分发说明
+
+- `target/passport-tool-jar-with-dependencies.jar` 包含上表中的 LGPL/Apache 组件。
+  分发该 fat jar 时，请同时提供本 NOTICE、各组件许可证文本，以及 LGPL 组件的源码获取方式
+  （例如在本仓库 `third-party/` 下附源码包，或提供书面 offer）。
+- `src/main/resources/applet/passportapplet.cap` 由 `passportapplet/` 构建，
+  分发时请附 `passportapplet/` 源码与 LGPL 许可证。
+- 如果你修改了 LGPL 组件（包括 `passportapplet/`），请在文件中注明修改，并继续以 LGPL 分发该组件。
