@@ -4,6 +4,8 @@
 
 > 🌐 [English](README.en.md) | **简体中文**
 
+> 📘 **新手先看**：[分步教程](docs/zh/TUTORIAL.md) —— 从零写出一张测试卡，图文并茂，含"买卡避坑"和 18 张图。
+
 > **v0.1.0-alpha**（2026-11-26）— 首个公开预览版，核心个人化流程可用，已知问题见文末。
 
 > ⚠️ **FOR TESTING AND EDUCATION ONLY.**

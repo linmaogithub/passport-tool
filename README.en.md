@@ -4,6 +4,8 @@
 
 > 🌐 **English** | [简体中文](README.md)
 
+> 📘 **New here?** Start with the [step-by-step tutorial](docs/en/TUTORIAL.md) — from nothing to a written test card, with 18 figures, including how to buy the right card.
+
 > **v0.1.0-alpha** (2026-11-26) — first public preview; the core personalization flow works. Known issues are listed at the end of this file.
 
 > ⚠️ **FOR TESTING AND EDUCATION ONLY.**

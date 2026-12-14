@@ -4,6 +4,10 @@
 
 | 文件 | 内容 |
 |---|---|
+| [zh/TUTORIAL.md](zh/TUTORIAL.md) | **分步教程（中文）**：从零写出一张测试卡，含 18 张图与 3 个附件 |
+| [en/TUTORIAL.md](en/TUTORIAL.md) | **step-by-step tutorial (English)**: same content, same figures |
+| [images/tutorial/](images/tutorial/) | 教程插图（`zh/` 与 `en/` 各 18 张） |
+| [attachments/](attachments/) | 教程附件：两张可打印测试页 + 一张卡的 `gp --info` 对照样本 |
 | [OPEN-SOURCE-ASSESSMENT.zh-CN.md](OPEN-SOURCE-ASSESSMENT.zh-CN.md) | 开源发布评估：现状、阻塞项、路线图 |
 | [CODE-REVIEW.zh-CN.md](CODE-REVIEW.zh-CN.md) | 代码审查：按严重度列出的缺陷与修复建议 |
 | [RELEASE-CHECKLIST.zh-CN.md](RELEASE-CHECKLIST.zh-CN.md) | 发布前逐项检查清单 |
