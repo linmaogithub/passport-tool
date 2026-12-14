@@ -1100,15 +1100,15 @@ Data Group Hashes (5 entries):
 
 | 附件 | 用途 |
 |---|---|
-三个必备，两个可选：
+全部 5 个，按你需要它们的顺序排列：
 
 | # | 附件 | 用途 |
 |---|---|---|
 | ① | [`permit-sample-print.png`](../attachments/permit-sample-print.png) | 往来港澳通行证测试页，按 **85.6 × 54.0 mm** 打印，与本教程样例数据完全对应 |
 | ② | [`passport-sample-print.png`](../attachments/passport-sample-print.png) | 中国护照测试页（TD3 示例），按 **125 × 88 mm** 打印，用于对照第 3 部分的 TD3 讲解 |
 | ③ | [`card-info-sample.txt`](../attachments/card-info-sample.txt) | **J3R180 的 `gp --info -v` 实测输出**（已脱敏）。买卡/验卡时拿自己的卡跑同一条命令逐行对照：有 `GP Version` / `JavaCard` 才是对的卡 |
-| — | `passport-tool.template.json` | 带注释的配置模板 |
-| — | `one-page-checklist.md` | 操作前后对照清单，可打印 |
+| ④ | [`passport-tool.template.json`](../attachments/passport-tool.template.json) | 带注释的配置模板：`_` 开头的键会被程序忽略，可以整行删掉，也可以留着当注释 |
+| ⑤ | [`one-page-checklist.md`](../attachments/one-page-checklist.md) | 一页纸清单：买卡 / 准备 / 写卡 / 排错，可打印 |
 
 > 两张测试页都是**合成样本**（卡面上印着"证件样本"），不含真实个人信息。
 > [`card-info-sample.txt`](../attachments/card-info-sample.txt) 里的 GP 密钥已打码为 `<REDACTED-32HEX>`；**你自己跑出来的不会打码，发到网上前必须删掉那几行。**

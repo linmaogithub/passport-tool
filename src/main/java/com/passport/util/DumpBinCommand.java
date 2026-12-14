@@ -20,7 +20,8 @@ import java.nio.file.Paths;
 
 @CommandLine.Command(
         name = "dumpbin",
-        description = "Dump binary file as hex"
+        description = "Dump binary file as hex",
+        mixinStandardHelpOptions = true
 )
 public class DumpBinCommand implements Runnable {
 

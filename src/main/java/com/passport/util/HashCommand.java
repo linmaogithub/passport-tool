@@ -20,7 +20,8 @@ import java.nio.file.Paths;
 
 @CommandLine.Command(
         name = "hash",
-        description = "Calculate SHA-256 hash of a file"
+        description = "Calculate SHA-256 hash of a file",
+        mixinStandardHelpOptions = true
 )
 public class HashCommand implements Runnable {
 

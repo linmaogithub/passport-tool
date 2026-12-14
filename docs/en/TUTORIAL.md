@@ -1194,15 +1194,15 @@ contain these scripts – take them from the repository.**
 
 # Appendix D Attachments
 
-Three required, two optional:
+All five, in the order you will need them:
 
 | # | File | Purpose |
 |---|---|---|
 | 1 | [`permit-sample-print.png`](../attachments/permit-sample-print.png) | permit test page, print at **85.6 × 54.0 mm**; matches this tutorial's sample data exactly |
 | 2 | [`passport-sample-print.png`](../attachments/passport-sample-print.png) | Chinese passport test page (TD3 example), print at **125 × 88 mm**; for the TD3 walkthrough in Part 3 |
 | 3 | [`card-info-sample.txt`](../attachments/card-info-sample.txt) | **real `gp --info -v` output from a J3R180** (redacted). When buying or verifying a card, run the same command and compare: `GP Version` / `JavaCard` must be there |
-| – | `passport-tool.template.json` | commented configuration template |
-| – | `one-page-checklist.md` | pre/post checklist, printable |
+| 4 | [`passport-tool.template.json`](../attachments/passport-tool.template.json) | commented config template: `_`-prefixed keys are ignored by the tool, so keep or delete them freely |
+| 5 | [`one-page-checklist.en.md`](../attachments/one-page-checklist.en.md) | one-page checklist: buying / setup / writing / troubleshooting, printable |
 
 > Both test pages are **synthetic samples** (the document itself says "specimen"), with no real
 > personal data.

@@ -1,0 +1,19 @@
+{
+  "_readme": "TEMPLATE ONLY. Copy this file to 'passport-tool.json' in the folder that contains passport-tool.exe, fill in cardKeys, save. Keys starting with '_' are ignored by the tool.",
+  "_note_workDir": "Data folder, relative to the current directory. quick-starter creates ./release. Keep it in the same folder as passport-tool.json unless you have a reason.",
+  "_note_cardKeys": "The three GP keys from your card vendor: exactly 32 hex characters (16 bytes) each, no 0x, no spaces. The REPLACE_ME values below are deliberately invalid so that a forgotten edit fails immediately with a clear error.",
+  "_note_readerIndex": "0-based; only matters when several readers are connected.",
+  "_note_appletAID": "Applet package AID. Change only if you rebuilt the Applet under a different package AID.",
+
+  "workDir": "./release",
+
+  "cardKeys": {
+    "keyEnc": "REPLACE_ME_KEY_ENC",
+    "keyMac": "REPLACE_ME_KEY_MAC",
+    "keyDek": "REPLACE_ME_KEY_DEK"
+  },
+
+  "readerIndex": 0,
+  "readerName": "",
+  "appletAID": "A0000002471001"
+}

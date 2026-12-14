@@ -18,23 +18,15 @@ import picocli.CommandLine;
 @CommandLine.Command(
         name = "validate",
         description = "Validate ePassport card data (placeholder)",
-        mixinStandardHelpOptions = false,
+        mixinStandardHelpOptions = true,
         versionProvider = PassportTool.PassportToolVersionProvider.class
 )
 public class ValidateCommand implements Runnable {
 
-    @CommandLine.Option(
-            names = {"-h", "--help"}
-    )
-    private boolean help;
 
     @Override
     public void run() {
-        if (help) {
-            printHelp();
-        } else {
-            printPlaceholder();
-        }
+        printPlaceholder();
     }
 
     private void printPlaceholder() {
@@ -55,8 +47,4 @@ public class ValidateCommand implements Runnable {
         System.out.println("Design input is welcome.");
     }
 
-    private void printHelp() {
-        // 与 printPlaceholder() 完全相同
-        printPlaceholder();
-    }
 }

@@ -20,7 +20,8 @@ import java.nio.file.Paths;
 
 @CommandLine.Command(
         name = "hexbin",
-        description = "Convert hex string to binary file"
+        description = "Convert hex string to binary file",
+        mixinStandardHelpOptions = true
 )
 public class HexBinCommand implements Runnable {
 
