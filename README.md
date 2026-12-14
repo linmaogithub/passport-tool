@@ -2,6 +2,8 @@
 
 **电子护照测试卡个人化与读写工具** — ePassport test-card personalization & reader tool.
 
+> 🌐 [English](README.en.md) | **简体中文**
+
 > **v0.1.0-alpha**（2026-11-26）— 首个公开预览版，核心个人化流程可用，已知问题见文末。
 
 > ⚠️ **FOR TESTING AND EDUCATION ONLY.**
