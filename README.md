@@ -267,6 +267,7 @@ mvn -B verify
 - [DEVELOPMENT.md](DEVELOPMENT.md)：**AI 使用说明**、代码地图、当前技术债、给未来 AI 助手的规则
 - [docs/UPLOAD-CHECKLIST.md](docs/UPLOAD-CHECKLIST.md)：**每次 push 前必读**
 - [docs/HARDWARE-TEST.md](docs/HARDWARE-TEST.md)：**真卡闭环测试**，生成可分享的日志
+- [docs/PERF-COMPARISON.zh-CN.md](docs/PERF-COMPARISON.zh-CN.md)：**模拟卡与真卡读取性能对比**（结论：慢在卡端加密）
 - `scripts/install-git-hooks.ps1`：安装 pre-push 检查（可选，但推荐）
 
 > AI 使用披露：本项目部分代码/测试/文档在 AI 对话辅助下起草，维护者负责设计、取舍与测试；

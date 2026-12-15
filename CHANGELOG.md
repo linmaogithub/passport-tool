@@ -5,6 +5,11 @@
 
 ## [Unreleased]
 
+### Added
+
+- `docs/PERF-COMPARISON.zh-CN.md`：模拟卡与三张真卡的读取性能对比
+  （DG2 同为 20,591 B 的推算、每次 SM 读与固定开销拆解、人像大小预算）
+
 ### Changed
 
 - **Applet 性能**：默认加密模式由 `CREF_MODE` 改为 `PERFECTWORLD_MODE`

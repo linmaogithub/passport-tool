@@ -294,6 +294,7 @@ mvn -B verify
 - [docs/UPLOAD-CHECKLIST.md](docs/UPLOAD-CHECKLIST.md) (Chinese): **read before every push**
 - [docs/HARDWARE-TEST.md](docs/HARDWARE-TEST.md) (Chinese): **real-card closed-loop testing**,
   produces a log you can share
+- [docs/PERF-COMPARISON.zh-CN.md](docs/PERF-COMPARISON.zh-CN.md) (Chinese): **test card vs real card read performance** (conclusion: the remaining cost is card-side crypto)
 - `scripts/install-git-hooks.ps1`: install the pre-push check (optional but recommended)
 
 > AI usage disclosure: parts of the code, tests and documentation were drafted with AI assistance;
