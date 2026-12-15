@@ -64,8 +64,10 @@ public class KeyStore {
         case PassportCrypto.PERFECTWORLD_MODE:
             rsaPrivateKey = (RSAPrivateKey)KeyBuilder.buildKey(KeyBuilder.TYPE_RSA_PRIVATE, KeyBuilder.LENGTH_RSA_1024,  false);
             rsaPublicKey =  (RSAPublicKey)KeyBuilder.buildKey(KeyBuilder.TYPE_RSA_PUBLIC, KeyBuilder.LENGTH_RSA_1024,  false);
-            ecPrivateKey = (ECPrivateKey)KeyBuilder.buildKey(KeyBuilder.TYPE_EC_F2M_PRIVATE, KeyBuilder.LENGTH_EC_F2M_163, false);
-            ecPublicKey = (ECPublicKey)KeyBuilder.buildKey(KeyBuilder.TYPE_EC_F2M_PUBLIC, KeyBuilder.LENGTH_EC_F2M_163, false);
+            // EC keys are only used by the EAC/CVCertificate path, which this test
+            // applet does not implement. A J3R180 rejects TYPE_EC_F2M_* with
+            // CryptoException.NO_SUCH_ALGORITHM (install fails with 0x6F03), so
+            // do not allocate them. CREF_MODE never allocated them either.
            break;
         }
 
@@ -173,4 +175,3 @@ public class KeyStore {
         }
     }
 }
-

@@ -235,7 +235,11 @@ public class PassportApplet extends Applet implements ISO7816 {
 	}*/
 	public static void install(byte[] bArray, short bOffset, byte bLength) {
     try {
-        new PassportApplet(PassportCrypto.CREF_MODE).register();
+        // PERFECTWORLD_MODE: native 3DES retail MAC (ALG_DES_MAC8_ISO9797_1_M2_ALG3)
+        // + plain DES-CBC-NOPAD. CREF_MODE (the previous default) needs several
+        // extra cipher init/doFinal calls per retail MAC final and measured ~2.4x
+        // slower on a J3R180 (2026-12-15).
+        new PassportApplet(PassportCrypto.PERFECTWORLD_MODE).register();
     } catch (CryptoException e) {
         // 加密异常：错误码 0x6F01 ~ 0x6F0F
         ISOException.throwIt((short)(0x6F00 | e.getReason()));

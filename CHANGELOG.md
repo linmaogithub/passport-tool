@@ -3,6 +3,15 @@
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
+## [Unreleased]
+
+### Changed
+
+- **Applet 性能**：默认加密模式由 `CREF_MODE` 改为 `PERFECTWORLD_MODE`
+  （`Cipher.ALG_DES_CBC_NOPAD` + 原生 3DES retail MAC），并去掉 EAC 用的 EC 密钥分配
+  （J3R180 会报 `NO_SUCH_ALGORITHM`，导致安装失败 0x6F03）。同一张卡、同一套命令：
+  整卡读取 5687 ms → 2377 ms（DESKO Penta，T=1）；只读 DG1 的固定开销 1006 ms → 579 ms
+
 ## [0.1.0-alpha] — 2026-11-26
 
 首个公开预览版。核心个人化流程可用，但仍有已知问题；请在测试卡上使用。

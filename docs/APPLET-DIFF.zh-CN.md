@@ -29,12 +29,14 @@
 |---|---|---|
 | [`0001-PassportApplet-aa-put-data.patch`](../passportapplet/patches/0001-PassportApplet-aa-put-data.patch) | `PassportApplet.java` | +196 / -1 行：把 `INS_PUT_DATA` 分派从上游 `processPutData` 改为 `processPutDatasimple2`，并新增三个实验性 `PUT DATA` 实现（`processPutDatasimple`、`...1`、`...2`），用于 21 字节 MRZ 初始化 DG1/EF.COM 与派生 BAC 密钥 |
 | [`0002-KeyStore-cref-rsa-init.patch`](../passportapplet/patches/0002-KeyStore-cref-rsa-init.patch) | `KeyStore.java` | +10 行：在 `CREF_MODE` 分支分配 RSA 1024 私钥/公钥，供 AA 使用 |
+| [`0003-perfectworld-mode-no-ec.patch`](../passportapplet/patches/0003-perfectworld-mode-no-ec.patch) | `PassportApplet.java`、`KeyStore.java` | 安装默认模式由 `CREF_MODE` 改为 `PERFECTWORLD_MODE`（原生 3DES retail MAC，2026-12-15 实测整卡 5687 ms → 2377 ms）；编码时不再分配 EC_F2M 密钥（J3R180 报 `NO_SUCH_ALGORITHM`，会造成安装 0x6F03，EAC 路径本就不支持） |
 
 补丁 SHA-256：
 
 ```
 628833d2eee1a7393b0ee45aade5c072a7ade8df3578936636d621ca79e4897b  0001-PassportApplet-aa-put-data.patch
 0502f6a14e2af75e6dc2736b7b0f8634004a449c2b1dab9fed4ee51263730e41  0002-KeyStore-cref-rsa-init.patch
+a9d9903c68901964086e244a7ca5f2ca0b5bfb2687791b4c37f0f92f2209e744  0003-perfectworld-mode-no-ec.patch
 ```
 
 > 注意：当前分派调用的是 `processPutDatasimple2`，上游 `processPutData` 仍在源码中但未从分派调用。
@@ -45,8 +47,8 @@
 | 项目 | 值 |
 |---|---|
 | 路径 | `src/main/resources/applet/passportapplet.cap` |
-| SHA-256 | `7e9ad44cd1711731741d4931289ec6addc613275395bdaee49eab71c746b8078` |
-| 大小 | 66918 bytes |
+| SHA-256 | `22b01cf0736b4fe82fcac8c724d31a60b36726a6d2a42b8eab00be1516606f49` |
+| 大小 | 66662 bytes |
 | 注册的 Applet | `sos.passportapplet.PassportApplet` |
 | Applet AID | `A000000247100101` |
 | 包 AID | `A0000002471001` |

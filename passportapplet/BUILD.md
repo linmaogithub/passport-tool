@@ -52,6 +52,9 @@ See `../docs/APPLET-DIFF.zh-CN.md` and the patch files in `patches/`:
 
 - `0001-PassportApplet-aa-put-data.patch` — PUT DATA dispatch + three experimental implementations
 - `0002-KeyStore-cref-rsa-init.patch` — RSA key allocation in CREF mode
+- `0003-perfectworld-mode-no-ec.patch` — install default crypto mode CREF → PERFECTWORLD,
+  and stop allocating EC keys (J3R180 rejects them with `NO_SUCH_ALGORITHM`, install fails
+  with 0x6F03; the EAC path that would use them is not implemented here)
 
 ## Build
 

@@ -22,7 +22,7 @@
 | JavaCard 版本 | JavaCard v3（GP 识别；具体 3.0.x 未区分） |
 | JDK | Temurin 17.0.19 |
 | GP 工具 | GlobalPlatformPro 26.04.20.1 |
-| Applet | JMRTD `passportapplet-0.0.2`；发布用 CAP SHA-256 `7e9ad44c…` |
+| Applet | JMRTD `passportapplet-0.0.2`；发布用 CAP SHA-256 `7e9ad44c…`（2026-12-14 版）→ `22b01cf0…`（2026-12-15 性能修复版） |
 | 包 AID | `A0000002471001` |
 | Applet AID | `A000000247100101`（SELECTABLE，version 1.0） |
 | 个人化命令 | `init --mrz ... --all -y --force`；`aa install` 单独执行（**2026-11-26 起** `--force` 不再需要，`init` 只写数据，见 §6） |
